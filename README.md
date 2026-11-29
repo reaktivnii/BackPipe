@@ -19,7 +19,8 @@ Currently I cannot guarantee correct funcitoning of CI/CD, since docker-buildx d
 #### How to use it:
 
 Use bootstrap.sh at least for the first launch, since BackPipe requires input and output directories owned by user, 
-loki and grafana save their settings on disk and they need directories with specific owners (10001 for loki and 472 for grafana).
+loki and grafana save their settings on disk and they need directories with specific owners (loki-data with owner 10001 for loki and
+grafana-data with owner 472 for grafana).
 If you only use the docker image or otherwise don't want to use bootstrap, you have to make directories and give them mentioned rights,
 otherwise they will be created from root by docker and you'll still have to change their ownership.   
 
