@@ -17,3 +17,5 @@ Jenkinsfile
 *.md
 *.swp
 *.swo
+grafana-data
+loki-data

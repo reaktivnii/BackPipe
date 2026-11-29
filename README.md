@@ -27,8 +27,17 @@ If required dirs exist, you can just use ```docker-compose up -d``` to boot the 
 
 If you want to use BackPipe only you can do 
 ```
+docker pull reaktivnii/backpipe:latest
 docker run reaktivnii/backpipe:latest -c path/to/config -i path/to/input -o path/to/output
 ```
+Or build locally
+```
+docker build -t reaktivnii/backpipe:latest .
+docker run reaktivnii/backpipe:latest -c path/to/config -i path/to/input -o path/to/output
+
+```
+You can use any other tag (after build -t), but you'll have to use it instead of what's written here.   
+You can also use buildx plugin, but you have to configure it's worker and this is out of the README's scope.
   
 ---
 
