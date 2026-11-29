@@ -7,38 +7,28 @@ It wants an input file or directory, an output path, path to a config and option
 It creates a directory with a config's name at output path, renames every photo to add config's name at the end.
 
 *Please note that currently the main CLI is linux exclusive, since it requires inotify.*
-*If you want to use it on Mac or Windows, please go to the DevOps branch for docker-powered version*
-
----
-
-#### How to install:
-
-In root directory of the project, use CMake to compile it, for example:
-```
-mkdir build
-cd build
-cmake ..
-cmake --build .
-```
+*Currently service mode won't function outside linux even in a container*
 
 ---
 
 This branch is made to separate the tool from clutter of DevOps tools   
-Currently I cannot guarantee correct funcitoning of CI/CD, since docker-build didn't work properly in my environment   
-the development of this branch has stopped on attempts at connecting Loki to Grafana and trying to collect logs   
+Currently I cannot guarantee correct funcitoning of CI/CD, since docker-buildx didn't work without proxy in my environment   
 
 ---
 
 #### How to use it:
 
-The binary file will be created in ./bin directory, use it like this:  
+Use bootstrap.sh at least for the first launch, since BackPipe requires input and output directories owned by user, 
+loki and grafana save their settings on disk and they need directories with specific owners (10001 for loki and 472 for grafana).
+If you only use the docker image or otherwise don't want to use bootstrap, you have to make directories and give them mentioned rights,
+otherwise they will be created from root by docker and you'll still have to change their ownership.   
+
+If required dirs exist, you can just use ```docker-compose up -d``` to boot the whole complex of backpipe in service mode and monitoring tools.      
+
+If you want to use BackPipe only you can do 
 ```
-backpipe -c yourconfig.txt -i input -o output/  
+docker run reaktivnii/backpipe:latest -c path/to/config -i path/to/input -o path/to/output
 ```
-optionally you can add -t for the amount of threads to use.  
-  
-It also can act as a service, use flag -s and give it an input ***directory*** (along with other main parameters) to launch it as one,
-it will wait for inotify actions in the input dir (just copy or move photos to the dir) and automatically apply the template to new photos.
   
 ---
 
