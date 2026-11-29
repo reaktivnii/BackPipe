@@ -28,7 +28,6 @@ grafana-data с владельцем 472 для grafana).
 
 Если требуемые директории уже есть, используйте ```docker-compose up -d``` чтобы запустить весь комплекс контейнеров backpipe и его мониторинга.
 
-If you want to use BackPipe only you can do 
 Если вы хотите использовать BackPipe отдельно то вы можете его взять с репозитория docker-hub:
 ```
 docker pull reaktivnii/backpipe:latest
